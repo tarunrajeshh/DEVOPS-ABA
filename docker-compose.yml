@@ -6,6 +6,8 @@ services:
     environment:
       MONGODB_URI: mongodb://mongo:27017
       MONGODB_DATABASE: room_board
+      SESSION_SECRET: ${SESSION_SECRET:-local-room-board-secret-change-before-deploy}
+      SESSION_COOKIE_SECURE: ${SESSION_COOKIE_SECURE:-false}
     depends_on:
       mongo:
         condition: service_healthy

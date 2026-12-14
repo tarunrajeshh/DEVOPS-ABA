@@ -1,6 +1,6 @@
 # Room Availability Board
 
-A small internal tool for finding and booking shared meeting rooms. The board shows each room's capacity, equipment, and upcoming bookings. Users can create a booking or cancel one. MongoDB stores the rooms and bookings so the schedule survives app restarts.
+A small internal tool for finding and booking shared meeting rooms. The board shows each room's capacity, equipment, and upcoming bookings. Users can create an account, book a room, and cancel their own bookings. MongoDB stores accounts, rooms, bookings, and in-app booking notifications so data survives app restarts.
 
 ## Four DevOps tools
 
@@ -19,7 +19,9 @@ Install Docker and Docker Compose, then run:
 docker compose up --build
 ```
 
-Open <http://localhost:8000>. API docs are at <http://localhost:8000/docs>. The first startup seeds three sample rooms: Cedar, Maple, and Oak. Bookings can be added and cancelled from the page. MongoDB data is retained in the `mongo_data` volume.
+Open <http://localhost:8000>. API docs are at <http://localhost:8000/docs>. The first startup seeds eight sample rooms. Create an account or sign in, then book a room. Users can cancel their own bookings and see updates from other users in the notification menu. The light/dark theme choice is saved in the browser. MongoDB data is retained in the `mongo_data` volume.
+
+Authentication uses salted scrypt password hashes and signed, HTTP-only session cookies. Copy `.env.example` to `.env` and set a unique `SESSION_SECRET` before using real accounts. For an HTTPS deployment, set `SESSION_COOKIE_SECURE=true` and provide the secret through the deployment platform's secret store.
 
 To stop the app while keeping data, run `docker compose down`. To reset the sample database too, run `docker compose down -v`.
 
@@ -33,7 +35,7 @@ GitHub Actions runs the workflow in `.github/workflows/ci.yml`. It installs the 
 2. From this project folder, build the app image locally:
 
    ```bash
-   docker build -t room-board:latest .
+   docker build -t room-board:1.1.1 .
    ```
 
 3. Apply MongoDB first, then the app:

@@ -14,7 +14,7 @@ spec:
     spec:
       containers:
         - name: web
-          image: room-board:latest
+          image: room-board:1.1.1
           imagePullPolicy: IfNotPresent
           ports:
             - containerPort: 8000
