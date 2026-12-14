@@ -1,0 +1,1 @@
+"""Secure Pipeline demo application."""
