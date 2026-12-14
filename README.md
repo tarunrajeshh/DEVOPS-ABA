@@ -4,8 +4,8 @@ A small internal tool for finding and booking shared meeting rooms. The board sh
 
 ## Four DevOps tools
 
-1. **GitHub** stores the source and Jenkinsfile.
-2. **Jenkins** checks out the project, runs tests, builds the app image, and deploys from `main`.
+1. **GitHub** stores the source code and triggers the workflow.
+2. **GitHub Actions** runs tests and builds the app image on pushes and pull requests targeting `main`.
 3. **Docker** packages the Python app into a repeatable image.
 4. **Kubernetes** runs the app and MongoDB, provides health checks, and keeps MongoDB data on a persistent volume.
 
@@ -25,9 +25,9 @@ To stop the app while keeping data, run `docker compose down`. To reset the samp
 
 ## Pipeline
 
-Jenkins needs a Linux agent with Python 3, Docker, kubectl, and access to the target Kubernetes cluster. Add this repository as a Jenkins Pipeline job so it loads the checked-in `Jenkinsfile`. Configure the agent's kubeconfig to point to the cluster and ensure the agent can build images visible to that cluster. The pipeline runs unit tests and builds an image on every branch; commits to `main` deploy the image and wait for the Kubernetes rollout.
+GitHub Actions runs the workflow in `.github/workflows/ci.yml`. It installs the Python dependencies, runs unit tests, and builds a Docker image for each push or pull request targeting `main`. Kubernetes deployment remains a separate step: apply the manifests from `k8s/` to a configured cluster, then connect image publishing and deployment when the target cluster and registry are chosen.
 
-Apply `k8s/mongodb.yaml` and `k8s/room-board.yaml` to the cluster for a first deployment. In a local Minikube or kind lab, configure the cluster to use the Jenkins-built image (for example, load the `room-board:<build-number>` image into Minikube, or push it to a registry reachable by the cluster). Update the NodePort/service access to suit the chosen cluster.
+Apply `k8s/mongodb.yaml` and `k8s/room-board.yaml` to the cluster for a first deployment. The GitHub Actions workflow currently builds the image on its temporary hosted runner but does not publish it. To deploy that image, add a registry publishing step and configure the cluster to pull it, or build and load the image directly into a local Minikube or kind cluster. Update the NodePort/service access to suit the chosen cluster.
 
 ## Basic design
 
