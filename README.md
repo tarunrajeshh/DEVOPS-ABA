@@ -11,6 +11,22 @@ A small internal tool for finding and booking shared meeting rooms. The board sh
 
 MongoDB is the app's database, not an additional pipeline tool.
 
+## Run it on this laptop
+
+If the project is already on this laptop, no download or separate MongoDB server is needed:
+
+1. Turn on the laptop and open **Docker Desktop**. Wait until Docker reports that it is running.
+2. Open PowerShell in the project folder: `E:\OneDrive\Documents\ChatGPT\DevOps ABA`.
+3. Start the app and database:
+
+   ```powershell
+   docker compose up
+   ```
+
+4. Open <http://localhost:8000> and sign in or create an account.
+
+On a first run, use `docker compose up --build` to build the app image. To stop the app, press **Ctrl+C** in PowerShell. Accounts, rooms, bookings, and notifications remain in Docker's `mongo_data` volume across laptop restarts. `docker compose down` stops and removes the containers while keeping that data.
+
 ## Run locally
 
 Install Docker and Docker Compose, then run:
