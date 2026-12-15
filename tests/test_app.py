@@ -1,4 +1,4 @@
-from datetime import datetime, timezone
+from datetime import date
 
 import pytest
 from pydantic import ValidationError
@@ -6,23 +6,11 @@ from pydantic import ValidationError
 from app.main import BookingCreate
 
 
-def test_booking_requires_timezone_aware_times():
+def test_booking_uses_a_calendar_date():
+    booking = BookingCreate(room_id="room-id", title="Planning", booking_date=date(2026, 12, 15))
+    assert booking.booking_date == date(2026, 12, 15)
+
+
+def test_booking_rejects_time_fields():
     with pytest.raises(ValidationError):
-        BookingCreate(
-            room_id="room-id",
-            title="Planning",
-            booked_by="Sam",
-            start=datetime(2026, 12, 14, 9),
-            end=datetime(2026, 12, 14, 10),
-        )
-
-
-def test_booking_normalizes_times_to_utc():
-    booking = BookingCreate(
-        room_id="room-id",
-        title="Planning",
-        booked_by="Sam",
-        start=datetime(2026, 12, 14, 9, tzinfo=timezone.utc),
-        end=datetime(2026, 12, 14, 10, tzinfo=timezone.utc),
-    )
-    assert booking.start.utcoffset().total_seconds() == 0
+        BookingCreate(room_id="room-id", title="Planning", booking_date="2026-12-15", start="2026-12-15T09:00:00Z")

@@ -1,0 +1,18 @@
+ROOM AVAILABILITY BOARD — DEMO ACCOUNTS
+These are sample-only credentials for demonstrations. They are not preloaded.
+Create each account once using the app's "Create an account" link, then sign in.
+
+Username: alex.morgan
+Password: RmB!7qK2#v9Z
+
+Username: blair.chen
+Password: M4ple@Q8x!2p
+
+Username: casey.patel
+Password: O4k#r6V!9c2N
+
+Username: devon.lee
+Password: P1ne$7zW@3kL
+
+Username: ellis.kim
+Password: W1llow!5R#8s
